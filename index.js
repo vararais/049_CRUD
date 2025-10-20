@@ -29,3 +29,12 @@ db.connect((err) => {
     console.log("Connected Successfully to the database");
 });
 
+app.get("api/users", (req, res) => {
+    db.query("SELECT * from users", (err, results) => {
+        console.error("Error executing query: " + err.stack);
+        res.status(500).send("Error fetching users");
+        return;
+    });
+    res.json(results);
+});
+
