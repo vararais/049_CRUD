@@ -38,3 +38,12 @@ app.get("api/users", (req, res) => {
     res.json(results);
 });
 
+app.get("api/users", (req, res) => {
+    const {nama, nim, kelas} = req.body;
+
+    if(!nama || !nim || !kelas){
+        return res.status(400).json ({message: "Nama, Nim, Kelas wajib diisi."});
+    }
+
+    
+});
