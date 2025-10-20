@@ -13,4 +13,11 @@ app.listen(PORT, () => {
     console.log(`Example app listening on port ${PORT}`);
 });
 
+const db = mysql.createConnection({
+    host: "localhost",
+    user: "root",
+    password: "K3yp4ssKU!_*",
+    database: "biodata",
+    port: 3308
+});
 
