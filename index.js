@@ -26,5 +26,6 @@ db.connect((err) => {
         console.error("Error connecting to the database: " + err.stack);
         return;
     }
+    console.log("Connected Successfully to the database");
 });
 
