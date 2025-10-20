@@ -16,7 +16,7 @@ app.listen(PORT, () => {
 const db = mysql.createConnection({
     host: "localhost",
     user: "root",
-    password: "K3yp4ssKU!_*",
+    password: "k3yp4ssKU!_*",
     database: "biodata",
     port: 3308
 });
@@ -29,16 +29,18 @@ db.connect((err) => {
     console.log("Connected Successfully to the database");
 });
 
-app.get("api/users", (req, res) => {
-    db.query("SELECT * from users", (err, results) => {
-        console.error("Error executing query: " + err.stack);
-        res.status(500).send("Error fetching users");
-        return;
+app.get("/api/users", (req, res) => {
+    db.query("SELECT * from mahasiswa", (err, results) => {
+        if (err) {
+            console.error("Error executing query: " + err.stack);
+            res.status(500).json ({message: "Error Fetching Users"});
+            return;
+        }
+        res.json(results);
     });
-    res.json(results);
 });
 
-app.post("api/users", (req, res) => {
+app.post("/api/users", (req, res) => {
     const {nama, nim, kelas} = req.body;
 
     if(!nama || !nim || !kelas) {
@@ -46,7 +48,7 @@ app.post("api/users", (req, res) => {
     }
 
     db.query(
-        "INSERT INTO users (nama, nim, kelas) VALUES (?, ?, ?)",
+        "INSERT INTO mahasiswa (nama, nim, kelas) VALUES (?, ?, ?)",
         [nama, nim, kelas],
         (err, results) => {
             if(err) {
@@ -60,7 +62,7 @@ app.post("api/users", (req, res) => {
 
 });
 
-app.put("api/users/:id", (req, res) => {
+app.put("/api/users/:id", (req, res) => {
     const userId = req.params.id;
     const {nama, nim, kelas} = req.body;
     db.query(
@@ -76,7 +78,7 @@ app.put("api/users/:id", (req, res) => {
     )
 })
 
-app.delete("api/users/:id", (req, res) => {
+app.delete("/api/users/:id", (req, res) => {
     const userId = req.params.id;
     db.query("DELETE FROM mahasiswa WHERE id = ?", [userId], (err, results) => {
         if(err) {
