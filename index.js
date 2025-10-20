@@ -38,7 +38,7 @@ app.get("api/users", (req, res) => {
     res.json(results);
 });
 
-app.get("api/users", (req, res) => {
+app.post("api/users", (req, res) => {
     const {nama, nim, kelas} = req.body;
 
     if(!nama || !nim || !kelas) {
@@ -59,3 +59,19 @@ app.get("api/users", (req, res) => {
 
 
 });
+
+app.put("api/users/:id", (req, res) => {
+    const userId = req.params.id;
+    const {nama, nim, kelas} = req.body;
+    db.query(
+        "UPDATE mahasiswa SET nama = ?, nim = ?, kelas = ? WHERE id = ?",
+        [nama, nim, kelas, userId],
+        (err, results) => {
+            if(err) {
+                console.error(err);
+                return res.status(500).json ({message: "Database Error"});
+            }
+            res.json ({message: "User updated successfully"});
+        }
+    )
+})
