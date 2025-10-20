@@ -41,7 +41,7 @@ app.get("api/users", (req, res) => {
 app.get("api/users", (req, res) => {
     const {nama, nim, kelas} = req.body;
 
-    if(!nama || !nim || !kelas){
+    if(!nama || !nim || !kelas) {
         return res.status(400).json ({message: "Nama, Nim, Kelas wajib diisi."});
     }
 
