@@ -45,5 +45,17 @@ app.get("api/users", (req, res) => {
         return res.status(400).json ({message: "Nama, Nim, Kelas wajib diisi."});
     }
 
-    
+    db.query(
+        "INSERT INTO users (nama, nim, kelas) VALUES (?, ?, ?)",
+        [nama, nim, kelas],
+        (err, results) => {
+            if(err) {
+                console.error(err);
+                return res.status(500).json ({message: "Database Error"});
+            }
+            res.status(201).json ({message: "User created successfully"});
+        }
+    )
+
+
 });
