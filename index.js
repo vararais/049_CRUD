@@ -21,3 +21,10 @@ const db = mysql.createConnection({
     port: 3308
 });
 
+db.connect((err) => {
+    if (err){
+        console.error("Error connecting to the database: " + err.stack);
+        return;
+    }
+});
+
